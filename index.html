@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Steven Ma</title>
-  <meta name="description" content="Steven Ma: Applied Math-CS at Brown, D1 swimmer, founder of KSJ Swimming. Backend systems and data pipelines.">
+  <meta name="description" content="Steven Ma: Applied Math-CS at Brown, D1 swimmer, founder of KSJ Swimming. Systems software, GPU backends and databases.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Pixelify+Sans:wght@400;600&display=swap">
   <!-- Link previews (LinkedIn, Slack, iMessage). The site lives at https://stevenmaswim.github.io/ (Steven, 2026-11-05). -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Steven Ma">
-  <meta property="og:description" content="Steven Ma: Applied Math-CS at Brown, D1 swimmer, founder of KSJ Swimming. Backend systems and data pipelines.">
+  <meta property="og:description" content="Steven Ma: Applied Math-CS at Brown, D1 swimmer, founder of KSJ Swimming. Systems software, GPU backends and databases.">
   <meta property="og:url" content="https://stevenmaswim.github.io/">
   <meta property="og:image" content="https://stevenmaswim.github.io/img/og.png">
   <meta property="og:image:width" content="1200">
@@ -53,7 +53,7 @@
         <div class="hello-text">
           <h1>Steven Ma</h1>
           <p class="role">Applied Math-CS at Brown, class of 2029</p>
-          <p class="tagline">Backend systems and data.</p>
+          <p class="tagline">Systems software and backends.</p>
         </div>
         <a class="button" href="resume.pdf">Open résumé</a>
       </div>
@@ -63,7 +63,7 @@
     <section id="about" class="window">
       <div class="titlebar"><span class="box" aria-hidden="true"></span><h2 class="title">About</h2><span class="box zoom" aria-hidden="true"></span></div>
       <div class="pane">
-        <p>I study Applied Math and Computer Science at Brown. I'm most interested in backend systems and data infrastructure, and I like working on software other people depend on.</p>
+        <p>I study Applied Math and Computer Science at Brown. I'm most interested in systems software (GPU backends, concurrency, databases), and I like working on software other people depend on.</p>
         <p>Outside of class, I swim Division I for Brown and run <a href="https://ksjswimming.com">KSJ Swimming</a>, a swim-lesson business I started in high school.</p>
         <p>I'm looking for software engineering internships for summer 2027.</p>
       </div>
@@ -73,9 +73,9 @@
       <div class="titlebar"><span class="box" aria-hidden="true"></span><h2 class="title">Tools</h2><span class="box zoom" aria-hidden="true"></span></div>
       <div class="pane">
         <ul class="tools">
-          <li><img class="px" src="img/icons/code.svg" alt="" width="32" height="32"><div><span class="k">Languages</span><span class="v">Python, Java, SQL, C, C++, JavaScript</span></div></li>
+          <li><img class="px" src="img/icons/code.svg" alt="" width="32" height="32"><div><span class="k">Languages</span><span class="v">C++, C, Python, SQL, Java, JavaScript</span></div></li>
           <li><img class="px" src="img/icons/database.svg" alt="" width="32" height="32"><div><span class="k">Data</span><span class="v">PostgreSQL, SQLite, Snowflake, pandas, NumPy, scikit-learn, XGBoost</span></div></li>
-          <li><img class="px" src="img/icons/terminal.svg" alt="" width="32" height="32"><div><span class="k">Practice</span><span class="v">Git, Linux, pytest, GitHub Actions</span></div></li>
+          <li><img class="px" src="img/icons/terminal.svg" alt="" width="32" height="32"><div><span class="k">Systems</span><span class="v">Linux, git bisect, ThreadSanitizer, GPU testing (Metal, Vulkan, CUDA), pytest</span></div></li>
         </ul>
       </div>
     </section>
@@ -89,7 +89,7 @@
             <span class="when">Jun - Aug 2026</span>
             <div>
               <h3><a href="work/txdot.html">Software Engineering Intern</a> <span class="at">· TxDOT</span></h3>
-              <p>Built an ML pipeline over 1.7M bridge-inspection records. Forecast bridge condition within ±1 point for 90-96% of 68,959 held-out forecasts.</p>
+              <p>Built an ML pipeline over 1.7M bridge-inspection records. Forecast bridge condition with 13-17% lower 20-year error than a Markov baseline (68,959 held-out cases).</p>
               <p class="stack">Python, SQL, XGBoost, scikit-learn, Snowflake</p>
             </div>
           </li>
@@ -109,6 +109,22 @@
       <div class="pane">
         <ul class="list">
           <li class="item">
+            <span class="when">Dec 2026 - Present</span>
+            <div>
+              <h3><a href="https://github.com/ggml-org/llama.cpp/pull/35077">llama.cpp</a> <span class="at">· open source</span></h3>
+              <p>Contributor to the open-source LLM inference engine. Fixed a crash in the Apple Metal backend (<a href="https://github.com/ggml-org/llama.cpp/pull/35077">PR #35077</a>, approved). Bisected 121 Vulkan flash-attention test failures to one commit and found the cause (<a href="https://github.com/ggml-org/llama.cpp/issues/35067">issue #35067</a>).</p>
+              <p class="stack">C++, Metal, Vulkan, CUDA</p>
+            </div>
+          </li>
+          <li class="item">
+            <span class="when">Fall 2026</span>
+            <div>
+              <h3>Concurrent key-value store <span class="at">· Brown CS 300</span></h3>
+              <p>About 4.5x throughput on 8 threads vs. 1, using per-bucket reader-writer locks. Multi-key operations lock buckets in sorted order, so they stay atomic and never deadlock. Clean under ThreadSanitizer.</p>
+              <p class="stack">C++, threads</p>
+            </div>
+          </li>
+          <li class="item">
             <span class="when">In production</span>
             <div>
               <h3><a href="projects/ksj.html">KSJ booking platform</a></h3>
@@ -120,7 +136,7 @@
             <span class="when">2026</span>
             <div>
               <h3><a href="projects/order-book.html">Order matching engine</a></h3>
-              <p>A price-time-priority matching engine at about 380K orders/sec, with O(1) cancel. Being ported to C++17. <a href="projects/order-book.html#demo">Try the live demo</a>.</p>
+              <p>A price-time-priority matching engine at about 380K orders/sec, with O(1) cancel. <a href="projects/order-book.html#demo">Try the live demo</a>.</p>
               <p class="stack">Python, threading, pytest</p>
             </div>
           </li>
@@ -136,7 +152,7 @@
       </div>
     </section>
 
-    <p class="updated">Last updated November 5, 2026</p>
+    <p class="updated">Last updated December 21, 2026</p>
     <!-- Change the date above whenever the site changes. -->
 
 </main>
