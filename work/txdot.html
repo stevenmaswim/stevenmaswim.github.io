@@ -50,20 +50,20 @@
   <p>Texas inspects its bridges on a schedule and records a condition rating each time. The question was how each bridge will deteriorate over the next 10 and 20 years, using 1.7M inspection records for about 85K structures stored in an entity-attribute-value schema.</p>
 
   <h2>What I built</h2>
-  <p>An end-to-end ML pipeline: multi-join SQL extraction from the inspection schema, feature building, model training and evaluation. The output went into Snowflake so the team could query it with SQL. On my supervisor's feedback, I filtered out decommissioned bridges.</p>
+  <p>An end-to-end ML pipeline: multi-join SQL extraction from the inspection schema, feature building, model training and evaluation. The source data came through read-only Snowflake queries. On my supervisor's feedback, I filtered out decommissioned bridges.</p>
 
   <h2>Decisions</h2>
 
-  <h3>Forecast the change, not the snapshot</h3>
-  <p>I recast the task as forecasting how a bridge deteriorates over time, with the time gap as an input. That turned the records into 575K inspection-pair training examples. The split is by bridge ID (GroupShuffleSplit, enforced by a test), so no bridge appears in both training and test data.</p>
+  <h3>Forecast over time, not the snapshot</h3>
+  <p>I recast the task as forecasting how a bridge deteriorates over time, with the time gap as an input. That turned the records into 575K inspection-pair training examples. The split is by bridge ID (GroupShuffleSplit), so no bridge appears in both training and test data.</p>
 
   <h3>Trust the zeros</h3>
-  <p>12 of the 28 model inputs scored exactly 0.0 importance in all 4 models. The pipeline ran cleanly, but those inputs were wired to NULL placeholders. I reconciled 65 export headers against the schema, and load-rating factors then showed up as top-5 drivers for every target in the first model.</p>
+  <p>12 of the 28 model inputs scored exactly 0.0 importance in all 4 models. The pipeline ran cleanly, but I confirmed in the raw data that those inputs were entirely NULL. I reconciled 65 export headers against the schema, and load-rating factors then showed up as top-5 drivers for every target in the first model.</p>
 
   <h2>Results</h2>
   <ul>
     <li>90-96% of 68,959 held-out forecasts within ±1 point, at 10 and 20 years.</li>
-    <li>At 20 years: 1.5-1.6× lower error than carrying the last rating forward, and 12-21% below a Markov baseline.</li>
+    <li>At 20 years: 1.5-1.6× lower error than carrying the last rating forward (1.2× for culverts), and 13-17% below a Markov baseline.</li>
     <li>I reported the one place it lost: 10-year forecasts for culverts.</li>
   </ul>
 
